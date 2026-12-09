@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using Biblioteca_UTS.Models;
 
 namespace Biblioteca_UTS.ViewModels;
 
@@ -53,7 +54,7 @@ public class BaseViewModel : INotifyPropertyChanged
         set => SetProperty(ref _mostrarModalCerrarSesion, value);
     }
 
-    public ObservableCollection<NotificacionItem> Notificaciones { get; } = new();
+    public ObservableCollection<NotificacionItem> Notificaciones => SesionBiblioteca.Notificaciones;
 
     private bool _mostrarModalNotificaciones;
     public bool MostrarModalNotificaciones
@@ -93,19 +94,6 @@ public class BaseViewModel : INotifyPropertyChanged
         {
             MostrarModalCerrarSesion = false;
             await Shell.Current.GoToAsync("//Inicio_Sesion");
-        });
-
-        Notificaciones.Add(new NotificacionItem
-        {
-            Titulo = "Recordatorio de entrega",
-            Mensaje = "Tu préstamo de 'Hábitos Atómicos' vence el 15/12/2026.",
-            Fecha = "Hoy"
-        });
-        Notificaciones.Add(new NotificacionItem
-        {
-            Titulo = "Nuevo ejemplar disponible",
-            Mensaje = "Ya puedes solicitar 'Cien Años de Soledad' en el catálogo.",
-            Fecha = "Ayer"
         });
 
         AbrirNotificacionesCommand = new Command(() =>

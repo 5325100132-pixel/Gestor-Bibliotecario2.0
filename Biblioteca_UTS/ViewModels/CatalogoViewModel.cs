@@ -34,9 +34,13 @@ namespace Biblioteca_UTS.Services
                 {
                     OnPropertyChanged(nameof(TextoDisponibilidad));
                     OnPropertyChanged(nameof(ColorDisponibilidad));
+                    OnPropertyChanged(nameof(PuedePedirPrestamo));
                 }
             }
         }
+
+        public bool PuedePedirPrestamo =>
+            LibroSeleccionado is not null && LibroSeleccionado.CopiasDisponibles > 0;
 
         public string TextoDisponibilidad =>
             LibroSeleccionado is not null && LibroSeleccionado.CopiasDisponibles > 0
@@ -55,8 +59,31 @@ namespace Biblioteca_UTS.Services
             set => SetProperty(ref _mostrarModalDetalles, value);
         }
 
+        private bool _mostrarModalAviso;
+        public bool MostrarModalAviso
+        {
+            get => _mostrarModalAviso;
+            set => SetProperty(ref _mostrarModalAviso, value);
+        }
+
+        private string _tituloModalAviso = string.Empty;
+        public string TituloModalAviso
+        {
+            get => _tituloModalAviso;
+            set => SetProperty(ref _tituloModalAviso, value);
+        }
+
+        private string _mensajeModalAviso = string.Empty;
+        public string MensajeModalAviso
+        {
+            get => _mensajeModalAviso;
+            set => SetProperty(ref _mensajeModalAviso, value);
+        }
+
         public ICommand VerDetallesCommand { get; }
         public ICommand CerrarModalDetallesCommand { get; }
+        public ICommand PedirPrestamoCommand { get; }
+        public ICommand CerrarModalAvisoCommand { get; }
 
         public CatalogoViewModel(DatabaseService dbService)
         {
@@ -64,6 +91,8 @@ namespace Biblioteca_UTS.Services
 
             VerDetallesCommand = new Command<Libro>(AbrirDetalles);
             CerrarModalDetallesCommand = new Command(() => MostrarModalDetalles = false);
+            PedirPrestamoCommand = new Command(PedirPrestamo);
+            CerrarModalAvisoCommand = new Command(() => MostrarModalAviso = false);
         }
 
         public async Task CargarLibrosAsync()
@@ -72,6 +101,8 @@ namespace Biblioteca_UTS.Services
             Libros.Clear();
             foreach (var libro in lista)
             {
+                int prestados = SesionBiblioteca.PrestamosActivos.Count(p => p.Titulo == libro.Titulo);
+                libro.CopiasDisponibles = Math.Max(0, libro.CopiasDisponibles - prestados);
                 Libros.Add(libro);
             }
         }
@@ -82,6 +113,8 @@ namespace Biblioteca_UTS.Services
             Libros.Clear();
             foreach (var libro in filtrados)
             {
+                int prestados = SesionBiblioteca.PrestamosActivos.Count(p => p.Titulo == libro.Titulo);
+                libro.CopiasDisponibles = Math.Max(0, libro.CopiasDisponibles - prestados);
                 Libros.Add(libro);
             }
         }
@@ -91,6 +124,58 @@ namespace Biblioteca_UTS.Services
             if (libro is null) return;
             LibroSeleccionado = libro;
             MostrarModalDetalles = true;
+        }
+
+        private void PedirPrestamo()
+        {
+            if (LibroSeleccionado is null) return;
+
+            if (LibroSeleccionado.CopiasDisponibles <= 0)
+            {
+                MostrarModalDetalles = false;
+                TituloModalAviso = "Sin ejemplares";
+                MensajeModalAviso = "Por el momento no quedan copias disponibles de este libro.";
+                MostrarModalAviso = true;
+                return;
+            }
+
+            bool yaLoTiene = SesionBiblioteca.PrestamosActivos.Any(p => p.Titulo == LibroSeleccionado.Titulo);
+            if (yaLoTiene)
+            {
+                MostrarModalDetalles = false;
+                TituloModalAviso = "Préstamo duplicado";
+                MensajeModalAviso = $"Ya tienes '{LibroSeleccionado.Titulo}' en tu lista de Mis Préstamos.";
+                MostrarModalAviso = true;
+                return;
+            }
+
+            LibroSeleccionado.CopiasDisponibles--;
+            string fechaLimite = DateTime.Now.AddDays(7).ToString("dd/MM/yyyy");
+
+            SesionBiblioteca.PrestamosActivos.Add(new Prestamo
+            {
+                LibroId = LibroSeleccionado.Id,
+                Titulo = LibroSeleccionado.Titulo,
+                Autor = LibroSeleccionado.Autor,
+                FechaEntrega = $"Devolver antes del: {fechaLimite}"
+            });
+
+            SesionBiblioteca.Notificaciones.Insert(0, new NotificacionItem
+            {
+                Titulo = "Préstamo registrado",
+                Mensaje = $"Solicitaste '{LibroSeleccionado.Titulo}'. Entrega límite: {fechaLimite}.",
+                Fecha = "Ahora"
+            });
+
+            TieneNotificacionesSinLeer = true;
+            OnPropertyChanged(nameof(TextoDisponibilidad));
+            OnPropertyChanged(nameof(ColorDisponibilidad));
+            OnPropertyChanged(nameof(PuedePedirPrestamo));
+
+            MostrarModalDetalles = false;
+            TituloModalAviso = "¡Préstamo exitoso!";
+            MensajeModalAviso = $"Has solicitado '{LibroSeleccionado.Titulo}'.\nRecuerda devolverlo antes del {fechaLimite}.";
+            MostrarModalAviso = true;
         }
     }
 }

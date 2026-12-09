@@ -32,7 +32,6 @@
                    FontAttributes="Bold"
                    VerticalOptions="Center" />
 
-            <!-- Campanita con notificaciones -->
             <Grid Grid.Column="2"
                   WidthRequest="32"
                   HeightRequest="32"
@@ -59,7 +58,6 @@
                          IsVisible="{Binding TieneNotificacionesSinLeer}" />
             </Grid>
 
-            <!-- Perfil -->
             <Border Grid.Column="3"
                     BackgroundColor="White"
                     WidthRequest="30"
@@ -304,7 +302,7 @@
 
         </Grid>
 
-        <!-- MODAL 1: DETALLES DEL LIBRO -->
+        <!-- MODAL 1: DETALLES DEL LIBRO + PEDIR PRÉSTAMO -->
         <Grid Grid.RowSpan="3"
               IsVisible="{Binding MostrarModalDetalles}"
               BackgroundColor="#801E1E1E"
@@ -396,14 +394,30 @@
                             </VerticalStackLayout>
                         </Border>
 
-                        <Button Text="Cerrar"
-                                Command="{Binding CerrarModalDetallesCommand}"
-                                BackgroundColor="#6A132F"
-                                TextColor="White"
-                                FontAttributes="Bold"
-                                FontSize="14"
-                                HeightRequest="42"
-                                CornerRadius="10" />
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <Button Grid.Column="0"
+                                    Text="Cerrar"
+                                    Command="{Binding CerrarModalDetallesCommand}"
+                                    BackgroundColor="#EFE3E7"
+                                    TextColor="#6A132F"
+                                    BorderColor="#6A132F"
+                                    BorderWidth="1"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    HeightRequest="42"
+                                    CornerRadius="10" />
+
+                            <Button Grid.Column="1"
+                                    Text="Pedir préstamo"
+                                    Command="{Binding PedirPrestamoCommand}"
+                                    IsEnabled="{Binding PuedePedirPrestamo}"
+                                    BackgroundColor="#6A132F"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    HeightRequest="42"
+                                    CornerRadius="10" />
+                        </Grid>
                     </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
@@ -557,6 +571,49 @@
                                     HeightRequest="42"
                                     CornerRadius="10" />
                         </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- MODAL 4: AVISO DE PRÉSTAMO -->
+        <Grid Grid.RowSpan="3"
+              IsVisible="{Binding MostrarModalAviso}"
+              BackgroundColor="#801E1E1E"
+              ZIndex="10">
+
+            <Border BackgroundColor="#FAF2F4"
+                    Stroke="#6A132F"
+                    StrokeThickness="1.5"
+                    Margin="28"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="0">
+                    <Grid BackgroundColor="#6A132F" Padding="18,14">
+                        <Label Text="{Binding TituloModalAviso}"
+                               TextColor="White"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </Grid>
+
+                    <VerticalStackLayout Padding="20,18,20,20" Spacing="16">
+                        <Label Text="{Binding MensajeModalAviso}"
+                               TextColor="#222222"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center" />
+
+                        <Button Text="Aceptar"
+                                Command="{Binding CerrarModalAvisoCommand}"
+                                BackgroundColor="#6A132F"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="15"
+                                HeightRequest="44"
+                                CornerRadius="12" />
                     </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>

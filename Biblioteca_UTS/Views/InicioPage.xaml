@@ -17,7 +17,6 @@
             </Grid>
             <Label Grid.Column="1" Text="Biblioteca UTS" TextColor="White" FontSize="19" FontAttributes="Bold" VerticalOptions="Center" />
 
-            <!-- Campanita con notificaciones -->
             <Grid Grid.Column="2" WidthRequest="32" HeightRequest="32" VerticalOptions="Center">
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding AbrirNotificacionesCommand}" />
@@ -116,7 +115,7 @@
                             </Border.StrokeShape>
                             <VerticalStackLayout Spacing="4">
                                 <Label Text="Libros Disponibles" TextColor="#555555" FontSize="12" />
-                                <Label x:Name="LblTotalLibros" Text="4" TextColor="#6A132F" FontSize="24" FontAttributes="Bold" />
+                                <Label x:Name="LblTotalLibros" Text="0" TextColor="#6A132F" FontSize="24" FontAttributes="Bold" />
                             </VerticalStackLayout>
                         </Border>
 
@@ -126,7 +125,7 @@
                             </Border.StrokeShape>
                             <VerticalStackLayout Spacing="4">
                                 <Label Text="Mis Préstamos" TextColor="#555555" FontSize="12" />
-                                <Label Text="1" TextColor="#6A132F" FontSize="24" FontAttributes="Bold" />
+                                <Label x:Name="LblMisPrestamos" Text="0" TextColor="#6A132F" FontSize="24" FontAttributes="Bold" />
                             </VerticalStackLayout>
                         </Border>
                     </Grid>

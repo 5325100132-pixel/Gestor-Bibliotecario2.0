@@ -16,6 +16,8 @@ public partial class Catalogo : ContentPage
         _viewModel = viewModel;
         _viewModel.MostrarModalCerrarSesion = false;
         _viewModel.MostrarModalDetalles = false;
+        _viewModel.MostrarModalNotificaciones = false;
+        _viewModel.MostrarModalAviso = false;
         BindingContext = _viewModel;
     }
 
@@ -24,6 +26,8 @@ public partial class Catalogo : ContentPage
         base.OnAppearing();
         _viewModel.MostrarModalCerrarSesion = false;
         _viewModel.MostrarModalDetalles = false;
+        _viewModel.MostrarModalNotificaciones = false;
+        _viewModel.MostrarModalAviso = false;
         await _viewModel.CargarLibrosAsync();
     }
 }

@@ -168,7 +168,67 @@
             </VerticalStackLayout>
         </Grid>
 
-        <!-- MODAL CERRAR SESIÓN -->
+        <!-- MODAL 1: CONFIRMAR DEVOLUCIÓN DE LIBRO (ESTILIZADO) -->
+        <Grid x:Name="ModalDevolver"
+              Grid.RowSpan="3"
+              IsVisible="False"
+              BackgroundColor="#801E1E1E"
+              ZIndex="10">
+
+            <Border BackgroundColor="#FAF2F4"
+                    Stroke="#6A132F"
+                    StrokeThickness="1.5"
+                    Margin="28"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="0">
+                    <Grid BackgroundColor="#6A132F" Padding="18,14">
+                        <Label Text="Devolver libro"
+                               TextColor="White"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </Grid>
+
+                    <VerticalStackLayout Padding="20,18,20,20" Spacing="18">
+                        <Label x:Name="LblMensajeDevolver"
+                               Text="¿Confirmas la devolución de este libro?"
+                               TextColor="#222222"
+                               FontSize="15"
+                               HorizontalTextAlignment="Center" />
+
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <Button Grid.Column="0"
+                                    Text="Cancelar"
+                                    Clicked="OnCancelarDevolucionClicked"
+                                    BackgroundColor="#EFE3E7"
+                                    TextColor="#6A132F"
+                                    BorderColor="#6A132F"
+                                    BorderWidth="1"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    HeightRequest="42"
+                                    CornerRadius="10" />
+
+                            <Button Grid.Column="1"
+                                    Text="Sí, devolver"
+                                    Clicked="OnConfirmarDevolucionClicked"
+                                    BackgroundColor="#6A132F"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    HeightRequest="42"
+                                    CornerRadius="10" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- MODAL 2: CONFIRMAR CERRAR SESIÓN -->
         <Grid Grid.RowSpan="3" IsVisible="{Binding MostrarModalCerrarSesion}" BackgroundColor="#801E1E1E" ZIndex="10">
             <Border BackgroundColor="#FAF2F4" Stroke="#6A132F" StrokeThickness="1.5" Margin="28" VerticalOptions="Center">
                 <Border.StrokeShape>
@@ -189,7 +249,7 @@
             </Border>
         </Grid>
 
-        <!-- MODAL NOTIFICACIONES -->
+        <!-- MODAL 3: NOTIFICACIONES -->
         <Grid Grid.RowSpan="3" IsVisible="{Binding MostrarModalNotificaciones}" BackgroundColor="#801E1E1E" ZIndex="10">
             <Border BackgroundColor="#FAF2F4" Stroke="#6A132F" StrokeThickness="1.5" Margin="28" MaximumHeightRequest="420" VerticalOptions="Center">
                 <Border.StrokeShape>

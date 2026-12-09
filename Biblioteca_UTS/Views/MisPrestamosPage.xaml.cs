@@ -1,43 +1,55 @@
-﻿using System.Collections.ObjectModel;
+﻿using Biblioteca_UTS.Models;
 using Biblioteca_UTS.ViewModels;
 
 namespace Biblioteca_UTS.Views;
 
-public class PrestamoItem
-{
-    public string Titulo { get; set; } = string.Empty;
-    public string Autor { get; set; } = string.Empty;
-    public string FechaEntrega { get; set; } = string.Empty;
-}
-
 public partial class MisPrestamosPage : ContentPage
 {
-    public ObservableCollection<PrestamoItem> Prestamos { get; set; } = new();
+    private readonly BaseViewModel _viewModel;
+    private Prestamo? _prestamoSeleccionado;
 
     public MisPrestamosPage()
     {
         InitializeComponent();
-        BindingContext = new BaseViewModel();
-
-        Prestamos.Add(new PrestamoItem
-        {
-            Titulo = "Hábitos Atómicos",
-            Autor = "James Clear",
-            FechaEntrega = "Devolver antes del: 15/12/2026"
-        });
-
-        ListaPrestamos.ItemsSource = Prestamos;
+        _viewModel = new BaseViewModel();
+        BindingContext = _viewModel;
+        ListaPrestamos.ItemsSource = SesionBiblioteca.PrestamosActivos;
     }
 
-    private async void OnDevolverClicked(object sender, EventArgs e)
+    private void OnDevolverClicked(object sender, EventArgs e)
     {
-        if (sender is Button btn && btn.CommandParameter is PrestamoItem item)
+        if (sender is Button btn && btn.CommandParameter is Prestamo item)
         {
-            bool confirmar = await DisplayAlert("Devolver libro", $"¿Confirmas la devolución de '{item.Titulo}'?", "Sí", "No");
-            if (confirmar)
-            {
-                Prestamos.Remove(item);
-            }
+            _prestamoSeleccionado = item;
+            LblMensajeDevolver.Text = $"¿Confirmas la devolución de '{item.Titulo}'?";
+            ModalDevolver.IsVisible = true;
         }
+    }
+
+    private void OnCancelarDevolucionClicked(object sender, EventArgs e)
+    {
+        ModalDevolver.IsVisible = false;
+        _prestamoSeleccionado = null;
+    }
+
+    private void OnConfirmarDevolucionClicked(object sender, EventArgs e)
+    {
+        if (_prestamoSeleccionado is not null)
+        {
+            string titulo = _prestamoSeleccionado.Titulo;
+            SesionBiblioteca.PrestamosActivos.Remove(_prestamoSeleccionado);
+
+            SesionBiblioteca.Notificaciones.Insert(0, new NotificacionItem
+            {
+                Titulo = "Libro devuelto",
+                Mensaje = $"Devolviste '{titulo}' correctamente.",
+                Fecha = "Ahora"
+            });
+
+            _viewModel.TieneNotificacionesSinLeer = true;
+        }
+
+        ModalDevolver.IsVisible = false;
+        _prestamoSeleccionado = null;
     }
 }

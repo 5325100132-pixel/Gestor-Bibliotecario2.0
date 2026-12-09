@@ -123,6 +123,17 @@
                         </VerticalStackLayout>
                     </Border>
 
+                    <!-- Tarjeta Mis Préstamos Activos -->
+                    <Border BackgroundColor="White" Stroke="#EAE0E4" StrokeThickness="1" Padding="14">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Mis Préstamos" TextColor="#555555" FontSize="12" />
+                            <Label x:Name="LblPrestamosPerfil" Text="0" TextColor="#6A132F" FontSize="24" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+
                     <Button Text="Cerrar Sesión"
                             Command="{Binding CerrarSesionCommand}"
                             BackgroundColor="#6A132F"
