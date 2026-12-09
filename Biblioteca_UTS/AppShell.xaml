@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Biblioteca_UTS.Views"
+       x:Class="Biblioteca_UTS.AppShell"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.TabBarIsVisible="False">
+
+    <ShellContent Route="Inicio_Sesion" ContentTemplate="{DataTemplate views:Inicio_Sesion}" />
+    <ShellContent Route="Catalogo" ContentTemplate="{DataTemplate views:Catalogo}" />
+    <ShellContent Route="InicioPage" ContentTemplate="{DataTemplate views:InicioPage}" />
+    <ShellContent Route="MisPrestamosPage" ContentTemplate="{DataTemplate views:MisPrestamosPage}" />
+    <ShellContent Route="PerfilPage" ContentTemplate="{DataTemplate views:PerfilPage}" />
+
+</Shell>

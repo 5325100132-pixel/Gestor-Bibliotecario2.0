@@ -1,0 +1,248 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca_UTS.Views.InicioPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF2F4"
+             Title="Inicio">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- 1. ENCABEZADO SUPERIOR -->
+        <Grid Grid.Row="0" BackgroundColor="#6A132F" Padding="16,14" ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="12">
+            <Grid WidthRequest="34" HeightRequest="26" VerticalOptions="Center">
+                <Path Stroke="White" StrokeThickness="1.8" StrokeLineJoin="Round"
+                      Data="M 17,5 C 12.5,2 6,2 2,3.5 L 2,20 C 6,18.5 12.5,18.5 17,21.5 C 21.5,18.5 28,18.5 32,20 L 32,3.5 C 28,2 21.5,2 17,5 Z" />
+                <Path Stroke="White" StrokeThickness="1.8" Data="M 17,5 L 17,21.5" />
+            </Grid>
+            <Label Grid.Column="1" Text="Biblioteca UTS" TextColor="White" FontSize="19" FontAttributes="Bold" VerticalOptions="Center" />
+
+            <!-- Campanita con notificaciones -->
+            <Grid Grid.Column="2" WidthRequest="32" HeightRequest="32" VerticalOptions="Center">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirNotificacionesCommand}" />
+                </Grid.GestureRecognizers>
+                <Path Stroke="White" StrokeThickness="1.8" WidthRequest="22" HeightRequest="22" Aspect="Uniform" HorizontalOptions="Center" VerticalOptions="Center"
+                      Data="M 12,2 C 8.69,2 6,4.69 6,8 L 6,14 L 4,16 L 4,17 L 20,17 L 20,16 L 18,14 L 18,8 C 18,4.69 15.31,2 12,2 Z M 10,18 C 10,19.1 10.9,20 12,20 C 13.1,20 14,19.1 14,18" />
+                <Ellipse Fill="#FF4D4D" Stroke="#6A132F" StrokeThickness="1.5" WidthRequest="10" HeightRequest="10" HorizontalOptions="End" VerticalOptions="Start" Margin="0,3,3,0"
+                         IsVisible="{Binding TieneNotificacionesSinLeer}" />
+            </Grid>
+
+            <Border Grid.Column="3" BackgroundColor="White" WidthRequest="30" HeightRequest="30" StrokeThickness="0" VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrPerfilCommand}" />
+                </Border.GestureRecognizers>
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </Border.StrokeShape>
+                <Path Fill="#6A132F" WidthRequest="18" HeightRequest="18" Aspect="Uniform" HorizontalOptions="Center" VerticalOptions="Center"
+                      Data="M 12,12 C 15.31,12 18,9.31 18,6 C 18,2.69 15.31,0 12,0 C 8.69,0 6,2.69 6,6 C 6,9.31 8.69,12 12,12 Z M 12,15 C 7.99,15 0,17.01 0,21 L 0,24 L 24,24 L 24,21 C 24,17.01 16.01,15 12,15 Z" />
+            </Border>
+        </Grid>
+
+        <!-- 2. CUERPO PRINCIPAL -->
+        <Grid Grid.Row="1" ColumnDefinitions="126, *" RowDefinitions="Auto, *">
+            <BoxView Grid.RowSpan="2" Grid.Column="0" Color="#EFE3E7" />
+
+            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Text="Inicio" TextColor="#1E1E1E" FontSize="22" FontAttributes="Bold" Margin="16,16,16,12" />
+
+            <!-- MENÚ LATERAL IZQUIERDO -->
+            <VerticalStackLayout Grid.Row="1" Grid.Column="0" Padding="8,4,8,12" Spacing="10">
+                <Border BackgroundColor="#6A132F" StrokeThickness="0" Padding="8,9">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <HorizontalStackLayout Spacing="8">
+                        <Path Fill="White" WidthRequest="16" HeightRequest="16" Aspect="Uniform" VerticalOptions="Center"
+                              Data="M 10,20 L 10,14 L 14,14 L 14,20 L 19,20 L 19,12 L 22,12 L 12,3 L 2,12 L 5,12 L 5,20 Z" />
+                        <Label Text="Inicio" TextColor="White" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <HorizontalStackLayout Padding="8,8" Spacing="8">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrCatalogoCommand}" />
+                    </HorizontalStackLayout.GestureRecognizers>
+                    <Path Fill="#6A132F" WidthRequest="16" HeightRequest="16" Aspect="Uniform" VerticalOptions="Center"
+                          Data="M 2,4 C 6,2 10,2 12,4 C 14,2 18,2 22,4 L 22,19 C 18,17 14,17 12,19 C 10,17 6,17 2,19 Z" />
+                    <Label Text="Catálogo" TextColor="#2B2B2B" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Padding="8,8" Spacing="8">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrPrestamosCommand}" />
+                    </HorizontalStackLayout.GestureRecognizers>
+                    <Path Fill="#6A132F" WidthRequest="16" HeightRequest="16" Aspect="Uniform" VerticalOptions="Center"
+                          Data="M 4,4 L 20,4 L 20,8 L 4,8 Z M 4,10 L 20,10 L 20,14 L 4,14 Z M 4,16 L 20,16 L 20,20 L 4,20 Z" />
+                    <Label Text="Mis Préstamos" TextColor="#2B2B2B" FontSize="12" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Padding="8,8" Spacing="8">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrPerfilCommand}" />
+                    </HorizontalStackLayout.GestureRecognizers>
+                    <Path Fill="#6A132F" WidthRequest="16" HeightRequest="16" Aspect="Uniform" VerticalOptions="Center"
+                          Data="M 12,12 C 15.31,12 18,9.31 18,6 C 18,2.69 15.31,0 12,0 C 8.69,0 6,2.69 6,6 C 6,9.31 8.69,12 12,12 Z M 12,15 C 7.99,15 0,17.01 0,21 L 0,24 L 24,24 L 24,21 C 24,17.01 16.01,15 12,15 Z" />
+                    <Label Text="Mi Perfil" TextColor="#2B2B2B" FontSize="13" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Padding="8,8" Spacing="8">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CerrarSesionCommand}" />
+                    </HorizontalStackLayout.GestureRecognizers>
+                    <Path Fill="#6A132F" WidthRequest="16" HeightRequest="16" Aspect="Uniform" VerticalOptions="Center"
+                          Data="M 17,7 L 15.59,8.41 L 18.17,11 L 8,11 L 8,13 L 18.17,13 L 15.59,15.58 L 17,17 L 22,12 Z M 4,5 L 12,5 L 12,3 L 4,3 C 2.9,3 2,3.9 2,5 L 2,19 C 2,20.1 2.9,21 4,21 L 12,21 L 12,19 L 4,19 Z" />
+                    <Label Text="Cerrar Sesión" TextColor="#2B2B2B" FontSize="12" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- CONTENIDO DERECHO -->
+            <ScrollView Grid.Row="1" Grid.Column="1" Padding="14,0,14,12">
+                <VerticalStackLayout Spacing="14">
+                    <Border BackgroundColor="White" Stroke="#EAE0E4" StrokeThickness="1" Padding="16">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="¡Bienvenido a Biblioteca UTS!" TextColor="#6A132F" FontSize="17" FontAttributes="Bold" />
+                            <Label Text="Consulta el catálogo digital, solicita préstamos y revisa tus fechas de entrega." TextColor="#555555" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border BackgroundColor="White" Stroke="#EAE0E4" StrokeThickness="1" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Libros Disponibles" TextColor="#555555" FontSize="12" />
+                                <Label x:Name="LblTotalLibros" Text="4" TextColor="#6A132F" FontSize="24" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1" BackgroundColor="White" Stroke="#EAE0E4" StrokeThickness="1" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Mis Préstamos" TextColor="#555555" FontSize="12" />
+                                <Label Text="1" TextColor="#6A132F" FontSize="24" FontAttributes="Bold" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <Button Text="Explorar Catálogo"
+                            Command="{Binding IrCatalogoCommand}"
+                            BackgroundColor="#6A132F"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="44" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- 3. BARRA INFERIOR -->
+        <Grid Grid.Row="2" BackgroundColor="White" ColumnDefinitions="*, *, *, *" Padding="6,6">
+            <Border Grid.Column="0" BackgroundColor="#F5EAEE" StrokeThickness="0" Padding="8,5">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                    <Path Fill="#6A132F" WidthRequest="20" HeightRequest="20" Aspect="Uniform" HorizontalOptions="Center"
+                          Data="M 10,20 L 10,14 L 14,14 L 14,20 L 19,20 L 19,12 L 22,12 L 12,3 L 2,12 L 5,12 L 5,20 Z" />
+                    <Label Text="Inicio" TextColor="#6A132F" FontSize="11" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1" Spacing="3" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrCatalogoCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Path Fill="#4A4A4A" WidthRequest="20" HeightRequest="20" Aspect="Uniform" HorizontalOptions="Center"
+                      Data="M 2,4 C 6,2 10,2 12,4 C 14,2 18,2 22,4 L 22,19 C 18,17 14,17 12,19 C 10,17 6,17 2,19 Z" />
+                <Label Text="Catálogo" TextColor="#4A4A4A" FontSize="11" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2" Spacing="3" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrPrestamosCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Path Fill="#4A4A4A" WidthRequest="20" HeightRequest="20" Aspect="Uniform" HorizontalOptions="Center"
+                      Data="M 4,4 L 20,4 L 20,8 L 4,8 Z M 4,10 L 20,10 L 20,14 L 4,14 Z M 4,16 L 20,16 L 20,20 L 4,20 Z" />
+                <Label Text="Mis Préstamos" TextColor="#4A4A4A" FontSize="11" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="3" Spacing="3" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrPerfilCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Path Fill="#4A4A4A" WidthRequest="20" HeightRequest="20" Aspect="Uniform" HorizontalOptions="Center"
+                      Data="M 12,12 C 15.31,12 18,9.31 18,6 C 18,2.69 15.31,0 12,0 C 8.69,0 6,2.69 6,6 C 6,9.31 8.69,12 12,12 Z M 12,15 C 7.99,15 0,17.01 0,21 L 0,24 L 24,24 L 24,21 C 24,17.01 16.01,15 12,15 Z" />
+                <Label Text="Perfil" TextColor="#4A4A4A" FontSize="11" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- MODAL CERRAR SESIÓN -->
+        <Grid Grid.RowSpan="3" IsVisible="{Binding MostrarModalCerrarSesion}" BackgroundColor="#801E1E1E" ZIndex="10">
+            <Border BackgroundColor="#FAF2F4" Stroke="#6A132F" StrokeThickness="1.5" Margin="28" VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="0">
+                    <Grid BackgroundColor="#6A132F" Padding="18,14">
+                        <Label Text="Cerrar Sesión" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout Padding="20,18,20,20" Spacing="18">
+                        <Label Text="¿Deseas salir de tu cuenta de Biblioteca UTS?" TextColor="#222222" FontSize="15" HorizontalTextAlignment="Center" />
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="Cancelar" Command="{Binding CancelarCerrarSesionCommand}" BackgroundColor="#EFE3E7" TextColor="#6A132F" BorderColor="#6A132F" BorderWidth="1" FontAttributes="Bold" FontSize="14" HeightRequest="42" CornerRadius="10" />
+                            <Button Grid.Column="1" Text="Sí, salir" Command="{Binding ConfirmarCerrarSesionCommand}" BackgroundColor="#6A132F" TextColor="White" FontAttributes="Bold" FontSize="14" HeightRequest="42" CornerRadius="10" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- MODAL NOTIFICACIONES -->
+        <Grid Grid.RowSpan="3" IsVisible="{Binding MostrarModalNotificaciones}" BackgroundColor="#801E1E1E" ZIndex="10">
+            <Border BackgroundColor="#FAF2F4" Stroke="#6A132F" StrokeThickness="1.5" Margin="28" MaximumHeightRequest="420" VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="0">
+                    <Grid BackgroundColor="#6A132F" Padding="18,14">
+                        <Label Text="Notificaciones" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout Padding="18,16,18,18" Spacing="14">
+                        <CollectionView ItemsSource="{Binding Notificaciones}" MaximumHeightRequest="240">
+                            <CollectionView.EmptyView>
+                                <Label Text="No tienes notificaciones nuevas." TextColor="#555555" FontSize="14" HorizontalTextAlignment="Center" Margin="0,20" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BackgroundColor="White" Stroke="#EAE0E4" StrokeThickness="1" Padding="12" Margin="0,0,0,8">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="10" />
+                                        </Border.StrokeShape>
+                                        <VerticalStackLayout Spacing="3">
+                                            <Grid ColumnDefinitions="*, Auto">
+                                                <Label Text="{Binding Titulo}" TextColor="#6A132F" FontSize="13" FontAttributes="Bold" />
+                                                <Label Grid.Column="1" Text="{Binding Fecha}" TextColor="#7A7A7A" FontSize="11" />
+                                            </Grid>
+                                            <Label Text="{Binding Mensaje}" TextColor="#222222" FontSize="12" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="Limpiar todo" Command="{Binding LimpiarNotificacionesCommand}" BackgroundColor="#EFE3E7" TextColor="#6A132F" BorderColor="#6A132F" BorderWidth="1" FontAttributes="Bold" FontSize="14" HeightRequest="42" CornerRadius="10" />
+                            <Button Grid.Column="1" Text="Cerrar" Command="{Binding CerrarNotificacionesCommand}" BackgroundColor="#6A132F" TextColor="White" FontAttributes="Bold" FontSize="14" HeightRequest="42" CornerRadius="10" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

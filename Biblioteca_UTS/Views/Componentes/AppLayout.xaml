@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Biblioteca_UTS.Views.Componentes.AppLayout"
+             x:Name="RootLayout">
+
+    <Grid RowDefinitions="64,*,72" ColumnDefinitions="210,*">
+
+        <!-- 1. BARRA SUPERIOR -->
+        <Grid Grid.Row="0" Grid.ColumnSpan="2"
+              BackgroundColor="#6D132B"
+              Padding="20,0"
+              ColumnDefinitions="Auto,*,Auto,Auto"
+              ColumnSpacing="14">
+
+            <Label Grid.Column="0" Text="📖" FontSize="22" TextColor="White" VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="Biblioteca UTS" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+
+            <!-- Notificaciones -->
+            <Border Grid.Column="2" BackgroundColor="Transparent" StrokeThickness="0" Padding="6" VerticalOptions="Center">
+                <Label Text="🔔" FontSize="18" TextColor="White" />
+            </Border>
+
+            <!-- Avatar Perfil -->
+            <Border Grid.Column="3" BackgroundColor="White" StrokeShape="RoundRectangle 18" HeightRequest="36" WidthRequest="36" VerticalOptions="Center">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrPerfilCommand}" />
+                </Border.GestureRecognizers>
+                <Label Text="👤" FontSize="18" TextColor="#6D132B" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </Grid>
+
+        <!-- 2. BARRA LATERAL IZQUIERDA -->
+        <Grid Grid.Row="1" Grid.Column="0"
+              BackgroundColor="#EFE5E8"
+              Padding="14,22">
+
+            <VerticalStackLayout Spacing="8">
+                <!-- Título dinámico de la sección -->
+                <Label Text="{Binding TituloSeccion, Source={x:Reference RootLayout}}"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#2B161B"
+                       Margin="8,0,0,14" />
+
+                <!-- Botón Inicio -->
+                <Border Padding="14,12" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsInicio}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#6D132B" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsInicio}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrInicioCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="🏠" FontSize="16" VerticalOptions="Center" />
+                        <Label Text="Inicio" FontSize="15" FontAttributes="Bold" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsInicio}" Value="True">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsInicio}" Value="False">
+                                    <Setter Property="TextColor" Value="#2B161B" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Botón Catálogo -->
+                <Border Padding="14,12" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsCatalogo}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#6D132B" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsCatalogo}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrCatalogoCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="📖" FontSize="16" VerticalOptions="Center" />
+                        <Label Text="Catálogo" FontSize="15" FontAttributes="Bold" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsCatalogo}" Value="True">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsCatalogo}" Value="False">
+                                    <Setter Property="TextColor" Value="#2B161B" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Botón Mis Préstamos -->
+                <Border Padding="14,12" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsPrestamos}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#6D132B" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsPrestamos}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrPrestamosCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="☰" FontSize="16" VerticalOptions="Center" />
+                        <Label Text="Mis Préstamos" FontSize="15" FontAttributes="Bold" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsPrestamos}" Value="True">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsPrestamos}" Value="False">
+                                    <Setter Property="TextColor" Value="#2B161B" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Botón Mi Perfil -->
+                <Border Padding="14,12" StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsPerfil}" Value="True">
+                            <Setter Property="BackgroundColor" Value="#6D132B" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border" Binding="{Binding EsPerfil}" Value="False">
+                            <Setter Property="BackgroundColor" Value="Transparent" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding IrPerfilCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="👤" FontSize="16" VerticalOptions="Center" />
+                        <Label Text="Mi Perfil" FontSize="15" FontAttributes="Bold" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsPerfil}" Value="True">
+                                    <Setter Property="TextColor" Value="White" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding EsPerfil}" Value="False">
+                                    <Setter Property="TextColor" Value="#2B161B" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Botón Cerrar Sesión -->
+                <Border BackgroundColor="Transparent" Padding="14,12" StrokeShape="RoundRectangle 12" StrokeThickness="0" Margin="0,12,0,0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CerrarSesionCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="🚪" FontSize="16" VerticalOptions="Center" />
+                        <Label Text="Cerrar Sesión" FontSize="15" FontAttributes="Bold" TextColor="#6D132B" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- 3. ÁREA DE CONTENIDO DE CADA PESTAÑA -->
+        <ContentPresenter Grid.Row="1" Grid.Column="1"
+                          BackgroundColor="#FAF7F8"
+                          Content="{Binding ContenidoPagina, Source={x:Reference RootLayout}}" />
+
+        <!-- 4. BARRA INFERIOR -->
+        <Grid Grid.Row="2" Grid.ColumnSpan="2"
+              BackgroundColor="White"
+              ColumnDefinitions="*,*,*,*"
+              Padding="12,6"
+              Shadow="{Shadow Brush=Black, Offset='0,-2', Radius=6, Opacity=0.08}">
+
+            <!-- Tab Inicio -->
+            <Border Grid.Column="0" StrokeShape="RoundRectangle 14" StrokeThickness="0" Padding="6">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsInicio}" Value="True">
+                        <Setter Property="BackgroundColor" Value="#F3E6EA" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsInicio}" Value="False">
+                        <Setter Property="BackgroundColor" Value="Transparent" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrInicioCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <Label Text="🏠" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Inicio" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2B161B" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tab Catálogo -->
+            <Border Grid.Column="1" StrokeShape="RoundRectangle 14" StrokeThickness="0" Padding="6">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsCatalogo}" Value="True">
+                        <Setter Property="BackgroundColor" Value="#F3E6EA" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsCatalogo}" Value="False">
+                        <Setter Property="BackgroundColor" Value="Transparent" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrCatalogoCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <Label Text="📖" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Catálogo" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#6D132B" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tab Mis Préstamos -->
+            <Border Grid.Column="2" StrokeShape="RoundRectangle 14" StrokeThickness="0" Padding="6">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsPrestamos}" Value="True">
+                        <Setter Property="BackgroundColor" Value="#F3E6EA" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsPrestamos}" Value="False">
+                        <Setter Property="BackgroundColor" Value="Transparent" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrPrestamosCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <Label Text="☰" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Mis Préstamos" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2B161B" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tab Perfil -->
+            <Border Grid.Column="3" StrokeShape="RoundRectangle 14" StrokeThickness="0" Padding="6">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsPerfil}" Value="True">
+                        <Setter Property="BackgroundColor" Value="#F3E6EA" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding EsPerfil}" Value="False">
+                        <Setter Property="BackgroundColor" Value="Transparent" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding IrPerfilCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <Label Text="👤" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Perfil" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2B161B" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentView>
